@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Clock</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<nav role="tablist" aria-label="Clock tools">
+  <button class="on" data-tab="clock">Clock</button>
+  <button data-tab="world">World</button>
+  <button data-tab="alarm">Alarm</button>
+  <button data-tab="stopwatch">Stopwatch</button>
+  <button data-tab="timer">Timer</button>
+</nav>
+
+<section id="clock" class="on">
+  <div class="seg big" id="digital"><span id="h">00</span><span class="colon">:</span><span id="m">00</span><span class="s"><span class="colon">:</span><span id="s">00</span></span><span class="ampm" id="ap"></span></div>
+  <svg class="analog" id="analog" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+  <div class="date" id="date"></div>
+  <div class="sub" id="zone"></div>
+  <div class="row">
+    <button id="fmt" type="button">24-hour</button>
+    <button id="secs" type="button">Hide seconds</button>
+    <button id="face" type="button">Analog face</button>
+    <select id="theme" aria-label="Theme">
+      <option value="mint">Mint</option><option value="amber">Amber</option><option value="violet">Violet</option><option value="paper">Paper</option>
+    </select>
+  </div>
+</section>
+
+<section id="world">
+  <div class="row" style="margin-top:0">
+    <select id="zsel" aria-label="Time zone"></select>
+    <button id="zadd" type="button">Add city</button>
+  </div>
+  <ul class="list" id="zlist"></ul>
+</section>
+
+<section id="alarm">
+  <div class="row" style="margin-top:0">
+    <input type="time" id="atime" aria-label="Alarm time">
+    <input type="text" id="alabel" placeholder="Label" maxlength="30" aria-label="Alarm label">
+    <button id="aadd" type="button">Set alarm</button>
+  </div>
+  <ul class="list" id="alist"></ul>
+  <div class="sub" id="aempty">No alarms yet. Pick a time and set one.</div>
+</section>
+
+<section id="stopwatch">
+  <div class="seg big" id="swd">00:00.00</div>
+  <div class="row">
+    <button id="swgo" type="button">Start</button>
+    <button id="swlap" type="button">Lap</button>
+    <button id="swrst" type="button">Reset</button>
+  </div>
+  <ul class="list" id="laps"></ul>
+</section>
+
+<section id="timer">
+  <div class="seg big" id="tmd">00:05:00</div>
+  <div class="row">
+    <label>Min <input type="number" id="tmin" min="0" max="999" value="5" style="width:5.5em"></label>
+    <label>Sec <input type="number" id="tsec" min="0" max="59" value="0" style="width:5.5em"></label>
+  </div>
+  <div class="row">
+    <button id="tgo" type="button">Start</button>
+    <button id="trst" type="button">Reset</button>
+  </div>
+</section>
+</main>
+
+<div class="ring" id="ring" role="alertdialog" aria-live="assertive"><div><h2 id="rt">Alarm</h2><p id="rm"></p><button id="rstop" type="button">Dismiss</button></div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
